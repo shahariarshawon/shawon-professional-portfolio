@@ -2,25 +2,23 @@
   "name": "shawon-portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Dynamic developer portfolio for AL Shahariar Arafat Shawon with separate client and server.",
+  "description": "Static Next.js personal portfolio for Al Shahariar Arafat Shawon.",
   "scripts": {
     "client": "pnpm --dir client dev",
-    "server": "pnpm --dir server dev",
-    "dev": "pnpm --parallel -r run dev",
-    "build": "pnpm -r run build",
-    "type-check": "pnpm -r run type-check",
-    "test:server": "pnpm --dir server type-check && pnpm --dir server build",
-    "test:client": "pnpm --dir client type-check && pnpm --dir client build",
-    "test:all": "pnpm test:server && pnpm test:client"
+    "dev": "pnpm --dir client dev",
+    "build": "pnpm --dir client build",
+    "start": "pnpm --dir client start",
+    "lint": "pnpm --dir client lint",
+    "type-check": "pnpm --dir client type-check",
+    "test:client": "pnpm --dir client type-check && pnpm --dir client build"
   },
   "keywords": [
     "portfolio",
-    "backend-developer",
-    "software-engineer",
+    "full-stack-software-engineer",
     "nextjs",
-    "express",
+    "react",
     "typescript",
-    "postgresql"
+    "tailwind"
   ],
   "author": "AL Shahariar Arafat Shawon",
   "license": "MIT"

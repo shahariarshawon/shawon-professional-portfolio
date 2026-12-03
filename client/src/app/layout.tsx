@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 
 import { AppProviders } from "@/components/providers/app-providers";
+import { PageLoader } from "@/components/shared/page-loader";
 import { siteConfig } from "@/constants/site";
 import "./globals.css";
 
@@ -10,6 +11,21 @@ const inter = Inter({
   variable: "--font-inter",
   display: "swap",
 });
+
+const PRE_HYDRATION_SCRIPT = `
+(function() {
+  try {
+    var saved = localStorage.getItem("shawon-theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var theme = (saved === "light" || saved === "dark") ? saved : (prefersDark ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    document.documentElement.style.colorScheme = theme;
+    if (sessionStorage.getItem("shawon-loaded") === "1") {
+      document.documentElement.classList.add("loader-done");
+    }
+  } catch (e) {}
+})();
+`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -52,7 +68,6 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteConfig.title,
     description: siteConfig.description,
-    creator: "@shawon",
   },
 
   robots: {
@@ -74,8 +89,11 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#11172a",
-  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#e1dfdd" },
+    { media: "(prefers-color-scheme: dark)", color: "#121211" },
+  ],
+  colorScheme: "light dark",
 };
 
 type TRootLayoutProps = {
@@ -85,7 +103,11 @@ type TRootLayoutProps = {
 export default function RootLayout({ children }: TRootLayoutProps) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: PRE_HYDRATION_SCRIPT }} />
+      </head>
       <body className={`${inter.variable} antialiased`}>
+        <PageLoader />
         <AppProviders>
           <a href="#main-content" className="skip-link">
             Skip to main content

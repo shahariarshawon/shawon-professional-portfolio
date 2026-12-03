@@ -1,116 +1,125 @@
-import { ArrowLeft, ExternalLink, Globe, LockKeyhole } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, LockKeyhole } from "lucide-react";
 import Link from "next/link";
-
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-import { TProject } from "@/types/portfolio";
 import { FaGithub } from "react-icons/fa";
+
+import { TProject } from "@/types/portfolio";
 
 type TProjectHeroProps = {
   project: TProject;
 };
 
 export function ProjectHero({ project }: TProjectHeroProps) {
+  const indexLabel = String(project.order || 1).padStart(2, "0");
+
   return (
-    <section className="relative overflow-hidden py-20 md:py-28">
-      <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-(--color-accent)/10 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 bottom-10 h-72 w-72 rounded-full bg-(--color-accent)/10 blur-3xl" />
+    <section className="bg-site pb-12 pt-8 md:pb-16 md:pt-12">
+      <div className="container-custom">
+        <div className="animate-editorial-fade flex flex-wrap items-center justify-between gap-4 border-b border-site pb-4">
+          <Link
+            href="/#projects"
+            className="editorial-link gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-highlight"
+          >
+            <ArrowLeft size={14} strokeWidth={1.75} aria-hidden="true" />
+            <span>Back to Selected Work</span>
+          </Link>
 
-      <div className="container-custom relative">
-        <Link
-          href="/#projects"
-          className="inline-flex items-center gap-2 text-sm font-medium text-normal transition hover:text-accent"
-        >
-          <ArrowLeft size={17} />
-          Back to Projects
-        </Link>
+          <span className="editorial-kicker tabular-nums text-muted">
+            <span className="text-highlight">{indexLabel} /</span>{" "}
+            {project.isFeatured ? "Featured Case Study" : "Case Study"}
+          </span>
+        </div>
 
-        <div className="mt-10 max-w-5xl">
-          {project.isFeatured ? (
-            <span className="rounded-full border border-(--color-accent)/30 bg-(--color-accent)/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-              Featured Project
-            </span>
-          ) : null}
-
-          <h1 className="mt-6 text-4xl font-black tracking-tight text-highlight md:text-6xl">
+        <div className="animate-editorial-up delay-1 pt-8 md:pt-12">
+          <h1 className="max-w-5xl text-3xl font-bold leading-[1.02] tracking-[-0.04em] text-highlight sm:text-5xl lg:text-[4rem]">
             {project.name}
           </h1>
 
-          <p className="mt-6 max-w-4xl text-lg leading-8 text-normal md:text-xl">
-            {project.shortDescription}
-          </p>
+          <div className="mt-8 grid gap-8 border-t border-site pt-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <p className="text-base leading-[1.75] text-normal sm:text-lg lg:col-span-7">
+              {project.shortDescription}
+            </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            {project.liveLink ? (
-              <a
-                href={project.liveLink}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(buttonVariants({ size: "lg" }))}
-              >
-                <Globe className="mr-2" size={18} />
-                Live Preview
-              </a>
-            ) : null}
+            <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:justify-end">
+              {project.liveLink ? (
+                <a
+                  href={project.liveLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-editorial"
+                >
+                  <span>Live Preview</span>
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : null}
 
-            {project.githubLink ? (
-              <a
-                href={project.githubLink}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                  }),
-                )}
-              >
-                <FaGithub className="mr-2" size={18} />
-                GitHub
-              </a>
-            ) : null}
+              {project.githubLink ? (
+                <a
+                  href={project.githubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-editorial-outline"
+                >
+                  <FaGithub size={14} aria-hidden="true" />
+                  <span>GitHub</span>
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : null}
 
-            {project.clientGithubLink ? (
-              <a
-                href={project.clientGithubLink}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                  }),
-                )}
-              >
-                <ExternalLink className="mr-2" size={18} />
-                Client Code
-              </a>
-            ) : null}
+              {project.clientGithubLink ? (
+                <a
+                  href={project.clientGithubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-editorial-outline"
+                >
+                  <FaGithub size={14} aria-hidden="true" />
+                  <span>Client Repository</span>
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : null}
 
-            {project.backendGithubLink ? (
-              <a
-                href={project.backendGithubLink}
-                target="_blank"
-                rel="noreferrer"
-                className={cn(
-                  buttonVariants({
-                    variant: "outline",
-                    size: "lg",
-                  }),
-                )}
-              >
-                <ExternalLink className="mr-2" size={18} />
-                Backend Code
-              </a>
-            ) : null}
+              {project.backendGithubLink ? (
+                <a
+                  href={project.backendGithubLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-editorial-outline"
+                >
+                  <FaGithub size={14} aria-hidden="true" />
+                  <span>Backend Repository</span>
+                  <ArrowUpRight
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : null}
+            </div>
           </div>
 
           {project.demoCredentials ? (
-            <div className="mt-8 rounded-3xl border border-(--color-accent)/30 bg-(--color-accent)/10 p-5">
-              <div className="flex gap-3">
-                <LockKeyhole className="mt-1 shrink-0 text-accent" size={20} />
+            <div className="mt-8 border border-site bg-surface p-6">
+              <div className="flex items-start gap-3.5">
+                <LockKeyhole
+                  className="mt-0.5 shrink-0 text-highlight"
+                  size={18}
+                  strokeWidth={1.6}
+                  aria-hidden="true"
+                />
                 <div>
-                  <p className="font-semibold text-highlight">
+                  <p className="editorial-kicker text-highlight">
                     Demo Credentials
                   </p>
                   <p className="mt-2 whitespace-pre-line text-sm leading-7 text-normal">

@@ -1,43 +1,76 @@
 import { cn } from "@/lib/utils";
 
 type TSectionHeadingProps = {
+  index?: string;
   eyebrow?: string;
   title: string;
   description?: string;
+  meta?: string;
   align?: "left" | "center";
   className?: string;
 };
 
 export function SectionHeading({
+  index,
   eyebrow,
   title,
   description,
+  meta,
   align = "left",
-  className
+  className,
 }: TSectionHeadingProps) {
   return (
     <div
       className={cn(
-        "max-w-3xl",
-        align === "center" && "mx-auto text-center",
-        className
+        "border-b border-site pb-7 md:pb-9",
+        align === "center" && "text-center",
+        className,
       )}
     >
-      {eyebrow ? (
-        <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-          {eyebrow}
-        </p>
-      ) : null}
+      <div
+        className={cn(
+          "flex flex-wrap items-center justify-between gap-4",
+          align === "center" && "justify-center",
+        )}
+      >
+        {eyebrow || index ? (
+          <p className="editorial-kicker tabular-nums text-muted">
+            {index ? <span className="text-highlight">{index} / </span> : null}
+            {eyebrow}
+          </p>
+        ) : null}
 
-      <h2 className="mt-3 text-3xl font-bold tracking-tight text-highlight md:text-5xl">
-        {title}
-      </h2>
+        {meta ? (
+          <p className="editorial-kicker tabular-nums text-muted">{meta}</p>
+        ) : null}
+      </div>
 
-      {description ? (
-        <p className="mt-5 text-base leading-8 text-normal md:text-lg">
-          {description}
-        </p>
-      ) : null}
+      <div
+        className={cn(
+          "mt-5 grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-10",
+          align === "center" && "block",
+        )}
+      >
+        <h2
+          className={cn(
+            "text-3xl font-bold leading-[1.03] tracking-[-0.035em] text-highlight sm:text-4xl lg:col-span-7 lg:text-[3.1rem]",
+            align === "center" && "mx-auto max-w-3xl",
+          )}
+        >
+          {title}
+        </h2>
+
+        {description ? (
+          <p
+            className={cn(
+              "text-base leading-[1.7] text-normal lg:col-span-5",
+              align === "center" && "mx-auto mt-4 max-w-2xl",
+            )}
+          >
+            {description}
+          </p>
+        ) : null}
+      </div>
     </div>
   );
 }

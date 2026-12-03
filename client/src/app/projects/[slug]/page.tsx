@@ -3,9 +3,11 @@ import { notFound } from "next/navigation";
 
 import { ProjectDetailsView } from "@/components/public/project-details/project-details-view";
 import { siteConfig } from "@/constants/site";
-import { getPortfolio, getProjectBySlug } from "@/lib/public-api";
+import { portfolioData } from "@/data/portfolio";
+import { projectsData } from "@/data/projects";
+import type { TProject } from "@/types/portfolio";
 
-export const dynamic = "force-dynamic";
+export const dynamicParams = false;
 
 type TProjectDetailsPageProps = {
   params: Promise<{
@@ -13,12 +15,25 @@ type TProjectDetailsPageProps = {
   }>;
 };
 
+function findProject(slug: string): TProject | undefined {
+  return projectsData.find(
+    (project) => project.isEnabled && project.slug === slug
+  );
+}
+
+export function generateStaticParams() {
+  return projectsData
+    .filter((project) => project.isEnabled)
+    .map((project) => ({
+      slug: project.slug,
+    }));
+}
+
 export async function generateMetadata({
   params,
 }: TProjectDetailsPageProps): Promise<Metadata> {
   const { slug } = await params;
-
-  const project = await getProjectBySlug(slug).catch(() => null);
+  const project = findProject(slug);
 
   if (!project) {
     return {
@@ -32,21 +47,28 @@ export async function generateMetadata({
   }
 
   const projectUrl = `${siteConfig.url}/projects/${project.slug}`;
-  const imageUrl = project.images?.[0]?.url;
+
+  const imagePath = project.images?.[0]?.url;
+
+  const imageUrl = imagePath
+    ? new URL(imagePath, siteConfig.url).toString()
+    : undefined;
 
   return {
     title: `${project.name} | ${siteConfig.shortName}`,
     description: project.shortDescription,
+
     keywords: [
       project.name,
       ...project.techStack,
-      "Backend Project",
-      "Full-Stack Project",
       "Software Engineering Project",
+      "Full-Stack Project",
     ],
+
     alternates: {
       canonical: projectUrl,
     },
+
     openGraph: {
       title: `${project.name} | ${siteConfig.shortName}`,
       description: project.shortDescription,
@@ -61,6 +83,7 @@ export async function generateMetadata({
           ]
         : undefined,
     },
+
     twitter: {
       card: "summary_large_image",
       title: `${project.name} | ${siteConfig.shortName}`,
@@ -75,20 +98,23 @@ export default async function ProjectDetailsPage({
 }: TProjectDetailsPageProps) {
   const { slug } = await params;
 
-  const [project, portfolio] = await Promise.all([
-    getProjectBySlug(slug).catch(() => null),
-    getPortfolio().catch(() => null),
-  ]);
+  const project = findProject(slug);
 
   if (!project) {
     notFound();
   }
 
+  const otherProjects = projectsData
+    .filter((item) => item.isEnabled && item.slug !== project.slug)
+    .slice()
+    .sort((a, b) => a.order - b.order);
+
   return (
     <ProjectDetailsView
       project={project}
-      navbar={portfolio?.navbar || []}
-      footer={portfolio?.footer || null}
+      otherProjects={otherProjects}
+      navbar={portfolioData.navbar}
+      footer={portfolioData.footer}
     />
   );
 }

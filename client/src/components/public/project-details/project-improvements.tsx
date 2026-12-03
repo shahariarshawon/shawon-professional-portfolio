@@ -1,7 +1,4 @@
-import { Sparkles } from "lucide-react";
-
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Card } from "@/components/ui/card";
 import { TProjectImprovement } from "@/types/portfolio";
 
 type TProjectImprovementsProps = {
@@ -9,34 +6,39 @@ type TProjectImprovementsProps = {
 };
 
 export function ProjectImprovements({
-  improvements = []
+  improvements = [],
 }: TProjectImprovementsProps) {
   if (!improvements.length) {
     return null;
   }
 
+  const sorted = improvements.slice().sort((a, b) => a.order - b.order);
+
   return (
     <section className="section-padding border-t border-site">
       <div className="container-custom">
         <SectionHeading
-          eyebrow="Future Improvements"
-          title="What can be improved next."
-          description="This shows awareness of product growth, scalability, and long-term engineering improvement."
+          index="05"
+          eyebrow="Potential Future Improvements"
+          title="Planned directions for future iteration."
+          description="Potential enhancements identified for ongoing scalability, observability, and operational efficiency."
+          meta="Roadmap Ideas"
         />
 
-        <div className="mt-12 grid gap-5 md:grid-cols-2">
-          {improvements.map((item) => (
-            <Card key={item.id} className="p-6">
-              <div className="flex gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-accent">
-                  <Sparkles size={22} />
-                </div>
+        <div className="mt-12 grid grid-cols-1 border-l border-t border-site md:mt-14 md:grid-cols-3">
+          {sorted.map((item, idx) => (
+            <div
+              key={item.id}
+              className="border-b border-r border-site p-6 sm:p-8"
+            >
+              <p className="editorial-kicker tabular-nums text-muted">
+                {String(idx + 1).padStart(2, "0")} / Potential Improvement
+              </p>
 
-                <p className="text-sm leading-7 text-normal">
-                  {item.improvement}
-                </p>
-              </div>
-            </Card>
+              <p className="mt-4 text-sm leading-7 text-highlight sm:text-[15px]">
+                {item.improvement}
+              </p>
+            </div>
           ))}
         </div>
       </div>

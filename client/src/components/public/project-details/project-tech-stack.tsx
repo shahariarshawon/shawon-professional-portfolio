@@ -1,7 +1,4 @@
-import { Code2 } from "lucide-react";
-
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Card } from "@/components/ui/card";
 import { TProject } from "@/types/portfolio";
 import { ProjectBadge } from "./project-badge";
 
@@ -18,30 +15,18 @@ export function ProjectTechStack({ project }: TProjectTechStackProps) {
     <section className="section-padding border-t border-site">
       <div className="container-custom">
         <SectionHeading
-          eyebrow="Tech Stack"
-          title="Technologies used in this project."
-          description="A clear technical stack overview for recruiters, clients, and engineering reviewers."
+          index="02"
+          eyebrow="Technology Stack"
+          title="Core technologies powering the system."
+          description="Languages, frameworks, datastores, and infrastructure components used in implementation."
+          meta={`${String(project.techStack.length).padStart(2, "0")} Technologies`}
         />
 
-        <Card className="mt-10 p-6 md:p-8">
-          <div className="flex gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-accent">
-              <Code2 size={26} />
-            </div>
-
-            <div>
-              <h3 className="text-xl font-bold text-highlight">
-                Project Technology Stack
-              </h3>
-
-              <div className="mt-5 flex flex-wrap gap-3">
-                {project.techStack.map((tech) => (
-                  <ProjectBadge key={tech}>{tech}</ProjectBadge>
-                ))}
-              </div>
-            </div>
-          </div>
-        </Card>
+        <div className="mt-12 flex flex-wrap gap-2.5 md:mt-14">
+          {project.techStack.map((tech) => (
+            <ProjectBadge key={tech}>{tech}</ProjectBadge>
+          ))}
+        </div>
       </div>
     </section>
   );

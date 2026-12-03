@@ -2,12 +2,10 @@ import { ImageResponse } from "next/og";
 
 import { siteConfig } from "@/constants/site";
 
-export const runtime = "edge";
-
 export const alt = siteConfig.title;
 export const size = {
   width: 1200,
-  height: 630
+  height: 630,
 };
 
 export const contentType = "image/png";
@@ -19,74 +17,74 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#11172a",
+          background: "#e1dfdd",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          color: "#dfe5ec"
+          justifyContent: "space-between",
+          padding: "72px 80px",
+          color: "#111111",
         }}
       >
         <div
           style={{
-            fontSize: 28,
-            letterSpacing: "0.22em",
-            textTransform: "uppercase",
-            color: "#599692",
-            fontWeight: 700
-          }}
-        >
-          Backend Developer
-        </div>
-
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 72,
-            lineHeight: 1.05,
-            fontWeight: 900,
-            maxWidth: 980
-          }}
-        >
-          AL Shahariar Arafat Shawon
-        </div>
-
-        <div
-          style={{
-            marginTop: 28,
-            fontSize: 30,
-            lineHeight: 1.4,
-            color: "#cbd5e1",
-            maxWidth: 960
-          }}
-        >
-          Node.js • Express.js • TypeScript • PostgreSQL • Prisma • Next.js
-        </div>
-
-        <div
-          style={{
-            marginTop: 50,
             display: "flex",
-            gap: 18
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderBottom: "1px solid rgba(17, 17, 17, 0.16)",
+            paddingBottom: "20px",
+            fontSize: 18,
+            letterSpacing: "0.18em",
+            textTransform: "uppercase",
+            color: "#5e5a54",
           }}
         >
-          {["REST APIs", "Authentication", "Database Design"].map((item) => (
-            <div
-              key={item}
-              style={{
-                border: "1px solid rgba(89,150,146,0.45)",
-                borderRadius: 999,
-                padding: "14px 24px",
-                fontSize: 22,
-                color: "#599692"
-              }}
-            >
-              {item}
-            </div>
-          ))}
+          <span>Portfolio / 2026</span>
+          <span>Dhaka, Bangladesh — Open to Remote</span>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <div
+            style={{
+              fontSize: 22,
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: "#46433f",
+              fontWeight: 600,
+            }}
+          >
+            Full-Stack Software Engineer
+          </div>
+
+          <div
+            style={{
+              marginTop: 22,
+              fontSize: 74,
+              lineHeight: 0.96,
+              letterSpacing: "-0.04em",
+              fontWeight: 700,
+              maxWidth: 980,
+              textTransform: "uppercase",
+            }}
+          >
+            Al Shahariar Arafat Shawon
+          </div>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            borderTop: "1px solid rgba(17, 17, 17, 0.16)",
+            paddingTop: "22px",
+            fontSize: 22,
+            color: "#46433f",
+          }}
+        >
+          <span>TypeScript · Next.js · NestJS · PostgreSQL · Docker · AI SaaS</span>
         </div>
       </div>
     ),
-    size
+    size,
   );
 }

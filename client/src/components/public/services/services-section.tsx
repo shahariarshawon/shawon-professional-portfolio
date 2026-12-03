@@ -1,72 +1,66 @@
-import { Bug, Code2, Database, KeyRound, LayoutTemplate, Server } from "lucide-react";
+import { ArrowDownRight } from "lucide-react";
 
+import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { buttonVariants } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import { cn } from "@/lib/utils";
 import { TService } from "@/types/portfolio";
 
 type TServicesSectionProps = {
   services: TService[];
 };
 
-const getServiceIcon = (title: string) => {
-  const lower = title.toLowerCase();
-
-  if (lower.includes("database")) {
-    return <Database size={24} />;
-  }
-
-  if (lower.includes("authentication") || lower.includes("authorization")) {
-    return <KeyRound size={24} />;
-  }
-
-  if (lower.includes("full-stack")) {
-    return <Code2 size={24} />;
-  }
-
-  if (lower.includes("bug") || lower.includes("debug")) {
-    return <Bug size={24} />;
-  }
-
-  if (lower.includes("portfolio") || lower.includes("website")) {
-    return <LayoutTemplate size={24} />;
-  }
-
-  return <Server size={24} />;
-};
-
 export function ServicesSection({ services }: TServicesSectionProps) {
+  const visibleServices = services
+    .filter((service) => service.isEnabled !== false)
+    .slice()
+    .sort((a, b) => a.order - b.order);
+
   return (
     <section id="services" className="section-padding border-t border-site">
       <div className="container-custom">
-        <SectionHeading
-          eyebrow="Services"
-          title="Services I can provide."
-          description="Backend-focused development support for APIs, databases, authentication, debugging, and full-stack web applications."
-        />
+        <Reveal>
+          <SectionHeading
+            index="08"
+            eyebrow="Services"
+            title="How I can contribute to your product and team."
+            description="Focused engineering capabilities across full-stack web delivery, API architecture, data design, authentication, and AI-enabled software."
+            meta={`${String(visibleServices.length).padStart(2, "0")} Capabilities`}
+          />
+        </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {services.map((service) => (
-            <Card key={service.id} className="p-6">
-              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-accent">
-                {getServiceIcon(service.title)}
-              </div>
+        <Reveal delayMs={80}>
+          <div className="mt-12 grid grid-cols-1 border-l border-t border-site md:mt-16 md:grid-cols-2 xl:grid-cols-3">
+            {visibleServices.map((service, idx) => (
+              <article
+                key={service.id}
+                className="flex flex-col justify-between border-b border-r border-site p-6 transition-colors duration-300 hover:bg-(--color-card) sm:p-8"
+              >
+                <div>
+                  <p className="editorial-kicker tabular-nums text-muted">
+                    {String(idx + 1).padStart(2, "0")} / Service
+                  </p>
 
-              <h3 className="mt-6 text-xl font-bold text-highlight">
-                {service.title}
-              </h3>
+                  <h3 className="mt-5 text-xl font-bold leading-[1.25] tracking-[-0.02em] text-highlight">
+                    {service.title}
+                  </h3>
 
-              <p className="mt-4 text-sm leading-7 text-normal">
-                {service.description}
-              </p>
-            </Card>
-          ))}
-        </div>
+                  <p className="mt-4 text-sm leading-7 text-normal sm:text-[15px]">
+                    {service.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Reveal>
 
-        <div className="mt-10">
-          <a href="#contact" className={cn(buttonVariants({ size: "lg" }))}>
-            Let&apos;s Work Together
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-site pt-8">
+          <p className="text-sm text-normal">
+            Available for full-time roles, remote engineering teams, and select
+            product builds.
+          </p>
+
+          <a href="#contact" className="btn-editorial">
+            <span>Start a Conversation</span>
+            <ArrowDownRight size={15} strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
       </div>

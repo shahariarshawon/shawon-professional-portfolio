@@ -12,23 +12,25 @@ import { TFooter, TNavbarItem, TProject } from "@/types/portfolio";
 
 type TProjectDetailsViewProps = {
   project: TProject;
+  otherProjects?: TProject[];
   navbar: TNavbarItem[];
   footer: TFooter | null;
 };
 
 export function ProjectDetailsView({
   project,
+  otherProjects = [],
   navbar,
   footer,
 }: TProjectDetailsViewProps) {
   return (
-    <div className="min-h-screen bg-site">
+    <div id="top" className="min-h-screen bg-site">
       <Navbar items={navbar} />
 
       <main id="main-content">
         <ProjectHero project={project} />
 
-        <section className="pb-20">
+        <section className="pb-16 md:pb-24">
           <div className="container-custom">
             <ProjectGallery
               images={project.images || []}
@@ -42,10 +44,10 @@ export function ProjectDetailsView({
         <ProjectFeatures features={project.features || []} />
         <ProjectChallenges challenges={project.challenges || []} />
         <ProjectImprovements improvements={project.improvements || []} />
-        <ProjectCTA />
+        <ProjectCTA otherProjects={otherProjects} />
       </main>
 
-      {footer ? <Footer footer={footer} /> : null}
+      {footer ? <Footer footer={footer} basePath="/" /> : null}
     </div>
   );
 }

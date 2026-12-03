@@ -25,24 +25,5 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Prisma
-server/prisma/migrations/
-node_modules/
-.next/
-dist/
-build/
-
-.env
-.env.local
-.env.development
-.env.production
-
-npm-debug.log*
-pnpm-debug.log*
-yarn-debug.log*
-
-.DS_Store
-Thumbs.db
-
-.vscode/
-.idea/
+# Local production backup - do not commit
+/docs/portfolio-backup/

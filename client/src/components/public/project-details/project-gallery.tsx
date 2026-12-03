@@ -1,9 +1,9 @@
 "use client";
 
 import { ImageIcon } from "lucide-react";
+import Image from "next/image";
 import { useState } from "react";
 
-import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { TProjectImage } from "@/types/portfolio";
 
@@ -17,42 +17,52 @@ export function ProjectGallery({ images, projectName }: TProjectGalleryProps) {
 
   if (!images.length) {
     return (
-      <Card className="overflow-hidden">
-        <div className="flex aspect-video items-center justify-center bg-(--color-accent)/10 p-8 text-center">
-          <div>
-            <ImageIcon className="mx-auto text-accent" size={42} />
-            <p className="mt-4 text-lg font-semibold text-highlight">
-              Project Preview Coming Soon
-            </p>
-            <p className="mt-2 text-sm text-normal">
-              Upload project screenshots from the admin dashboard.
-            </p>
-          </div>
+      <div className="flex aspect-video items-center justify-center border border-site bg-surface p-8 text-center">
+        <div>
+          <ImageIcon
+            className="mx-auto text-muted"
+            size={36}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
+          <p className="mt-4 text-sm font-medium uppercase tracking-[0.14em] text-highlight">
+            Preview Unavailable
+          </p>
         </div>
-      </Card>
+      </div>
     );
   }
 
   const previewImage = activeImage || images[0];
+  const isRemote = previewImage.url.startsWith("http");
+  const isWideCapture = previewImage.url.includes("suresale");
 
   return (
-    <div className="space-y-4">
-      <Card className="overflow-hidden">
-        <div className="aspect-video bg-(--color-accent)/10">
-          <img
+    <div className="animate-editorial-fade delay-2 space-y-4">
+      <figure className="overflow-hidden border border-site bg-surface">
+        <div
+          className={cn(
+            "relative w-full overflow-hidden",
+            isWideCapture ? "aspect-video sm:aspect-19/7" : "aspect-2/1",
+          )}
+        >
+          <Image
             src={previewImage.url}
             alt={previewImage.altText || projectName}
-            loading="eager"
-            decoding="async"
-            className="h-full w-full object-cover"
+            fill
+            preload
+            unoptimized={isRemote}
+            sizes="(max-width: 640px) calc(100vw - 32px), (max-width: 1024px) calc(100vw - 64px), 1320px"
+            className="object-cover object-top"
           />
         </div>
-      </Card>
+      </figure>
 
       {images.length > 1 ? (
         <div className="grid grid-cols-3 gap-3 md:grid-cols-5">
           {images.map((image) => {
             const isActive = previewImage.id === image.id;
+            const isThumbRemote = image.url.startsWith("http");
 
             return (
               <button
@@ -60,21 +70,22 @@ export function ProjectGallery({ images, projectName }: TProjectGalleryProps) {
                 type="button"
                 onClick={() => setActiveImage(image)}
                 className={cn(
-                  "overflow-hidden rounded-2xl border bg-card transition",
+                  "overflow-hidden border bg-surface transition-opacity",
                   isActive
-                    ? "border-(--color-accent)"
-                    : "border-site hover:border-(--color-accent)",
+                    ? "border-(--color-highlight) opacity-100"
+                    : "border-site opacity-70 hover:opacity-100",
                 )}
               >
                 <span className="sr-only">
                   Show {image.altText || projectName}
                 </span>
 
-                <img
+                <Image
                   src={image.url}
                   alt={image.altText || projectName}
-                  loading="lazy"
-                  decoding="async"
+                  width={480}
+                  height={270}
+                  unoptimized={isThumbRemote}
                   className="aspect-video h-full w-full object-cover"
                 />
               </button>

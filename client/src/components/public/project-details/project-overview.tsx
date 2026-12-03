@@ -1,6 +1,4 @@
-import { Lightbulb, Target, UsersRound, Zap } from "lucide-react";
-
-import { Card } from "@/components/ui/card";
+import { SectionHeading } from "@/components/shared/section-heading";
 import { TProject } from "@/types/portfolio";
 
 type TProjectOverviewProps = {
@@ -8,72 +6,75 @@ type TProjectOverviewProps = {
 };
 
 export function ProjectOverview({ project }: TProjectOverviewProps) {
-  const overviewItems = [
+  const descriptionParagraphs = (project.fullDescription || "")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const structuredItems = [
     {
-      title: "Purpose",
+      title: "Problem Statement & Purpose",
       value: project.purpose,
-      icon: <Target size={22} />
     },
     {
       title: "Target Users",
       value: project.targetUsers,
-      icon: <UsersRound size={22} />
     },
     {
       title: "Unique Capabilities",
       value: project.uniqueCapabilities,
-      icon: <Zap size={22} />
     },
     {
       title: "Authentication Details",
       value: project.authenticationDetails,
-      icon: <Lightbulb size={22} />
-    }
-  ].filter((item) => item.value);
+    },
+  ].filter((item) => Boolean(item.value));
 
-  if (!overviewItems.length && !project.fullDescription) {
+  if (!structuredItems.length && !descriptionParagraphs.length) {
     return null;
   }
 
   return (
     <section className="section-padding border-t border-site">
       <div className="container-custom">
-        <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-accent">
-              Overview
+        <SectionHeading
+          index="01"
+          eyebrow="Project Overview"
+          title="Problem context and architectural solution."
+          meta="System Summary"
+        />
+
+        <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="editorial-kicker text-muted">
+              Solution &amp; System Architecture
             </p>
 
-            <h2 className="mt-3 text-3xl font-bold text-highlight md:text-5xl">
-              Project context and problem focus.
-            </h2>
-
-            {project.fullDescription ? (
-              <p className="mt-6 text-base leading-8 text-normal md:text-lg">
-                {project.fullDescription}
-              </p>
-            ) : null}
+            <div className="mt-5 space-y-5 text-base leading-[1.8] text-normal sm:text-[17px]">
+              {descriptionParagraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className={
+                    index === 0 ? "font-medium text-highlight" : undefined
+                  }
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
 
-          <div className="grid gap-4">
-            {overviewItems.map((item) => (
-              <Card key={item.title} className="p-6">
-                <div className="flex gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-(--color-accent)/10 text-accent">
-                    {item.icon}
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-bold text-highlight">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-7 text-normal">
-                      {item.value}
-                    </p>
-                  </div>
+          <div className="lg:col-span-5">
+            <dl className="divide-y divide-(--color-border) border-y border-site">
+              {structuredItems.map((item) => (
+                <div key={item.title} className="py-5">
+                  <dt className="editorial-kicker text-muted">{item.title}</dt>
+                  <dd className="mt-2.5 text-sm leading-7 text-highlight sm:text-[15px]">
+                    {item.value}
+                  </dd>
                 </div>
-              </Card>
-            ))}
+              ))}
+            </dl>
           </div>
         </div>
       </div>

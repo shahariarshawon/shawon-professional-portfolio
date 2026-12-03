@@ -1,78 +1,122 @@
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, ArrowUpRight } from "lucide-react";
 
 import { TFooter } from "@/types/portfolio";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
 
 type TFooterProps = {
   footer: TFooter;
+  basePath?: string;
 };
 
-export function Footer({ footer }: TFooterProps) {
+export function Footer({ footer, basePath = "" }: TFooterProps) {
+  const resolveHref = (href: string) => {
+    if (href.startsWith("#")) {
+      return `${basePath}${href}`;
+    }
+    return href;
+  };
+
+  const quickLinks = (footer?.quickLinks || [])
+    .filter((link) => link.isEnabled !== false)
+    .slice()
+    .sort((a, b) => a.order - b.order);
+
+  const socialLinks = (footer?.socialLinks || [])
+    .filter((link) => link.isEnabled !== false)
+    .slice()
+    .sort((a, b) => a.order - b.order);
+
   return (
-    <footer className="border-t border-site py-10">
+    <footer className="border-t border-site bg-site py-12 md:py-16">
       <div className="container-custom">
-        <div className="grid gap-8 md:grid-cols-[1fr_auto] md:items-start">
-          <div>
-            <h2 className="text-2xl font-bold text-highlight">
-              {footer?.name || "AL Shahariar Arafat Shawon"}
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h2 className="text-xl font-bold tracking-[-0.02em] text-highlight sm:text-2xl">
+              {footer?.name || "Al Shahariar Arafat Shawon"}
             </h2>
 
-            <p className="mt-3 max-w-xl text-sm leading-7 text-normal">
-              {footer?.tagline ||
-                "Backend Developer building secure and scalable web applications."}
+            <p className="mt-2 editorial-kicker text-muted">
+              Full-Stack Software Engineer
             </p>
 
-            <div className="mt-5 flex gap-3">
-              {(footer?.socialLinks || []).map((link) => {
-                const platform = link.platform.toLowerCase();
-
-                return (
-                  <a
-                    key={link.id}
-                    href={link.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={link.platform}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-site bg-card text-highlight transition hover:border-(--color-accent) hover:text-accent"
-                  >
-                    {platform.includes("github") ? (
-                      <FaGithub size={17} />
-                    ) : platform.includes("linkedin") ? (
-                      <FaLinkedin size={17} />
-                    ) : (
-                      <Mail size={17} />
-                    )}
-                  </a>
-                );
-              })}
-            </div>
+            <p className="mt-4 max-w-md text-sm leading-7 text-normal">
+              {footer?.tagline ||
+                "Full-Stack Software Engineer building useful, scalable digital products."}
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-4 text-sm">
-            {(footer?.quickLinks || []).map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                className="text-normal transition hover:text-accent"
-              >
-                {link.label}
-              </a>
-            ))}
+          <div className="grid gap-8 sm:grid-cols-2 lg:col-span-7">
+            <div>
+              <p className="editorial-kicker text-muted">Navigation</p>
+              <nav aria-label="Footer navigation" className="mt-4">
+                <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5">
+                  {quickLinks.map((link) => (
+                    <li key={link.id}>
+                      <a
+                        href={resolveHref(link.href)}
+                        className="editorial-link text-xs font-medium uppercase tracking-[0.14em] text-normal hover:text-highlight"
+                      >
+                        {link.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            <div>
+              <p className="editorial-kicker text-muted">Profiles</p>
+              <ul className="mt-4 space-y-2.5">
+                {socialLinks.map((link) => (
+                  <li key={link.id}>
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${link.platform} profile (opens in new tab)`}
+                      className="editorial-link gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-normal hover:text-highlight"
+                    >
+                      <span>{link.platform}</span>
+                      <ArrowUpRight
+                        size={12}
+                        className="opacity-65"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href="https://valorianstudio.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Valorian Studio website (opens in new tab)"
+                    className="editorial-link gap-1.5 text-xs font-medium uppercase tracking-[0.14em] text-normal hover:text-highlight"
+                  >
+                    <span>Valorian Studio</span>
+                    <ArrowUpRight
+                      size={12}
+                      className="opacity-65"
+                      aria-hidden="true"
+                    />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-site pt-6 text-sm text-normal md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-site pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             {footer?.copyright ||
-              "© 2026 AL Shahariar Arafat Shawon. All rights reserved."}
+              "© 2026 Al Shahariar Arafat Shawon. All rights reserved."}
           </p>
 
           <a
-            href="#home"
-            className="inline-flex items-center gap-2 font-medium text-highlight transition hover:text-accent"
+            href="#top"
+            className="editorial-link w-fit gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-highlight"
           >
-            Back to Top
-            <ArrowUp size={16} />
+            <span>Back to Top</span>
+            <ArrowUp size={13} strokeWidth={1.75} aria-hidden="true" />
           </a>
         </div>
       </div>

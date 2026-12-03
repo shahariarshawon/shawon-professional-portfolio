@@ -1,46 +1,39 @@
 export const siteConfig = {
   name: "AL Shahariar Arafat Shawon",
   shortName: "Shawon",
-  title: "AL Shahariar Arafat Shawon | Backend Developer",
+
+  title: "Al Shahariar Arafat Shawon | Full-Stack Software Engineer",
+
   description:
-    "Professional backend-focused developer portfolio of AL Shahariar Arafat Shawon. Skilled in Node.js, Express.js, TypeScript, PostgreSQL, Prisma, MongoDB, Next.js, REST API development, authentication, and full-stack web applications.",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, ""),
-  apiUrl: (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api").replace(/\/+$/, ""),
+    "Full-Stack Software Engineer building AI-enabled SaaS platforms, recruitment systems, marketplaces, and scalable web applications using Next.js, TypeScript, NestJS, PostgreSQL, Redis, and modern cloud technologies.",
+
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL || "https://www.shahariarshawon.me"
+  ).replace(/\/+$/, ""),
+
   email: "shahariarshawon.dev@gmail.com",
+
   author: "AL Shahariar Arafat Shawon",
+
   locale: "en_US",
+
   keywords: [
-    "AL Shahariar Arafat Shawon",
-    "Shawon",
-    "Backend Developer",
-    "Software Engineer",
-    "Full-Stack Developer",
-    "Node.js Developer",
-    "Express.js Developer",
-    "TypeScript Developer",
-    "PostgreSQL Developer",
-    "Prisma Developer",
-    "MongoDB Developer",
+    "Al Shahariar Arafat Shawon",
+    "Full-Stack Software Engineer",
+    "Software Engineer Bangladesh",
     "Next.js Developer",
-    "React.js Developer",
-    "REST API Developer",
-    "JWT Authentication",
-    "Database Design",
-    "Bangladesh Developer",
-    "Remote Backend Developer"
+    "React Developer",
+    "TypeScript Developer",
+    "NestJS Developer",
+    "PostgreSQL Developer",
+    "AI SaaS Developer",
+    "Backend Engineer",
+    "Web Application Developer",
   ],
+
   navLinks: [
-    {
-      label: "Home",
-      href: "/"
-    },
-    {
-      label: "Projects",
-      href: "/#projects"
-    },
-    {
-      label: "Contact",
-      href: "/#contact"
-    }
-  ]
+    { label: "Home", href: "/" },
+    { label: "Projects", href: "/#projects" },
+    { label: "Contact", href: "/#contact" },
+  ],
 };

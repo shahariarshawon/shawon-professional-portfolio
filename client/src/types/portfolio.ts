@@ -197,6 +197,24 @@ export type TService = {
   isEnabled: boolean;
 };
 
+export type TAchievementProfile = {
+  id: string;
+  name: string;
+  url: string;
+};
+
+export type TAchievementItem = {
+  id: string;
+  category: string;
+  title: string;
+  organization?: string;
+  organizationUrl?: string;
+  description: string;
+  profiles?: TAchievementProfile[];
+  order: number;
+  isEnabled: boolean;
+};
+
 export type TContactInfo = {
   id: string;
   email: string;
@@ -234,6 +252,7 @@ export type TPortfolio = {
   projects: TProject[];
   education: TEducation[];
   certifications: TCertification[];
+  achievements?: TAchievementItem[];
   services: TService[];
   contactInfo: TContactInfo | null;
   footer: TFooter;

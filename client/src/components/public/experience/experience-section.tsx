@@ -1,7 +1,9 @@
-import { BriefcaseBusiness, CheckCircle2 } from "lucide-react";
+import { BriefcaseBusiness } from "lucide-react";
+import Image from "next/image";
 
+import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { Card } from "@/components/ui/card";
+import { cn } from "@/lib/utils";
 import { TExperience } from "@/types/portfolio";
 
 type TExperienceSectionProps = {
@@ -9,106 +11,140 @@ type TExperienceSectionProps = {
 };
 
 export function ExperienceSection({ experiences }: TExperienceSectionProps) {
+  const visibleExperiences = experiences
+    .filter((item) => item.isEnabled !== false)
+    .slice()
+    .sort((a, b) => a.order - b.order);
+
   return (
     <section id="experience" className="section-padding border-t border-site">
       <div className="container-custom">
-        <SectionHeading
-          eyebrow="Experience"
-          title="Professional backend development experience."
-          description="A clear overview of internships, responsibilities, achievements, backend tasks, and production-level learning."
-        />
+        <Reveal>
+          <SectionHeading
+            index="02"
+            eyebrow="Experience"
+            title="Production delivery, instruction, and applied machine learning."
+            description="Hands-on engineering roles across recruitment platform development, technical mentorship, and ML integration."
+            meta={`${String(visibleExperiences.length).padStart(2, "0")} Roles`}
+          />
+        </Reveal>
 
-        <div className="mt-12 space-y-6">
-          {experiences.length ? (
-            experiences.map((experience) => (
-              <Card key={experience.id} className="p-6 md:p-8">
-                <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-                  <div className="flex gap-4">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-(--color-accent)/10 text-accent">
-                      {experience.companyLogo ? (
-                        <img
-                          src={experience.companyLogo}
-                          alt={`${experience.companyName} logo`}
-                          loading="lazy"
-                          decoding="async"
-                          className="h-full w-full object-cover"
-                        />
-                      ) : (
-                        <BriefcaseBusiness size={24} />
-                      )}
+        <div className="mt-12 divide-y divide-(--color-border) md:mt-16">
+          {visibleExperiences.length ? (
+            visibleExperiences.map((experience, idx) => {
+              const indexLabel = String(idx + 1).padStart(2, "0");
+              const bullets = experience.bullets
+                .slice()
+                .sort((a, b) => a.order - b.order);
+              const isRemoteLogo = Boolean(
+                experience.companyLogo?.startsWith("http"),
+              );
+
+              return (
+                <Reveal key={experience.id} delayMs={idx * 80}>
+                  <article
+                    className={cn(
+                      "grid gap-8 py-10 md:py-12 lg:grid-cols-12 lg:gap-12",
+                      idx === 0 && "pt-0",
+                      idx === visibleExperiences.length - 1 && "pb-0",
+                    )}
+                  >
+                    {/* Left Metadata Column */}
+                    <div className="lg:col-span-4">
+                      <div className="flex items-center justify-between gap-4 border-b border-site pb-3 text-[11px] font-medium uppercase tracking-[0.16em] text-muted">
+                        <span className="tabular-nums text-highlight">
+                          {indexLabel} /{" "}
+                          {experience.status === "CURRENTLY_WORKING"
+                            ? "Active"
+                            : "Completed"}
+                        </span>
+                        <span>{experience.location || "Remote"}</span>
+                      </div>
+
+                      <p className="mt-4 tabular-nums text-sm font-medium text-highlight">
+                        {experience.startDate} – {experience.endDate || "Present"}
+                      </p>
+
+                      <div className="mt-5 flex items-center gap-3.5">
+                        <div className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden border border-site bg-surface text-highlight">
+                          {experience.companyLogo ? (
+                            <Image
+                              src={experience.companyLogo}
+                              alt={`${experience.companyName} logo`}
+                              width={44}
+                              height={44}
+                              unoptimized={isRemoteLogo}
+                              className="h-full w-full object-cover"
+                            />
+                          ) : (
+                            <BriefcaseBusiness
+                              size={18}
+                              strokeWidth={1.6}
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
+
+                        <div>
+                          <p className="text-base font-semibold text-highlight">
+                            {experience.companyName}
+                          </p>
+                        </div>
+                      </div>
                     </div>
 
-                    <div>
-                      <h3 className="text-2xl font-bold text-highlight">
+                    {/* Right Role & Responsibilities Column */}
+                    <div className="lg:col-span-8">
+                      <h3 className="text-2xl font-bold leading-[1.2] tracking-[-0.02em] text-highlight sm:text-[1.75rem]">
                         {experience.role}
                       </h3>
 
-                      <p className="mt-1 font-medium text-accent">
-                        {experience.companyName}
-                      </p>
+                      {experience.description ? (
+                        <p className="mt-4 max-w-2xl text-sm leading-7 text-normal sm:text-base">
+                          {experience.description}
+                        </p>
+                      ) : null}
 
-                      <p className="mt-2 text-sm text-normal">
-                        {experience.startDate} –{" "}
-                        {experience.endDate || "Present"} •{" "}
-                        {experience.location || "Bangladesh"}
-                      </p>
+                      {bullets.length ? (
+                        <ul className="mt-6 space-y-3 border-t border-site pt-6">
+                          {bullets.map((bullet) => (
+                            <li
+                              key={bullet.id}
+                              className="flex items-start gap-3.5 text-sm leading-7 text-normal sm:text-[15px]"
+                            >
+                              <span
+                                className="mt-3 h-px w-3 shrink-0 bg-(--color-highlight)"
+                                aria-hidden="true"
+                              />
+                              <span>{bullet.text}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
+
+                      {experience.metrics.length ? (
+                        <div className="mt-8 grid gap-4 border-t border-site pt-6 sm:grid-cols-3">
+                          {experience.metrics.map((metric) => (
+                            <div key={metric.id}>
+                              <p className="editorial-kicker text-muted">
+                                {metric.label}
+                              </p>
+                              <p className="mt-1.5 text-lg font-bold text-highlight">
+                                {metric.value}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
-                  </div>
-
-                  <span className="w-fit rounded-full border border-(--color-accent)/30 bg-(--color-accent)/10 px-4 py-2 text-xs font-semibold text-accent">
-                    {experience.status === "CURRENTLY_WORKING"
-                      ? "Currently Working"
-                      : "Completed"}
-                  </span>
-                </div>
-
-                {experience.description ? (
-                  <p className="mt-6 leading-8 text-normal">
-                    {experience.description}
-                  </p>
-                ) : null}
-
-                {experience.bullets.length ? (
-                  <div className="mt-6 grid gap-3 md:grid-cols-2">
-                    {experience.bullets.map((bullet) => (
-                      <div key={bullet.id} className="flex gap-3">
-                        <CheckCircle2
-                          className="mt-1 shrink-0 text-accent"
-                          size={18}
-                        />
-
-                        <p className="text-sm leading-7 text-normal">
-                          {bullet.text}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-
-                {experience.metrics.length ? (
-                  <div className="mt-8 grid gap-4 md:grid-cols-3">
-                    {experience.metrics.map((metric) => (
-                      <div
-                        key={metric.id}
-                        className="rounded-2xl border border-site bg-(--color-background)/40 p-4"
-                      >
-                        <p className="text-xs uppercase tracking-[0.18em] text-normal">
-                          {metric.label}
-                        </p>
-
-                        <p className="mt-2 text-lg font-bold text-highlight">
-                          {metric.value}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-              </Card>
-            ))
+                  </article>
+                </Reveal>
+              );
+            })
           ) : (
-            <Card className="p-8 text-center">
-              <p className="text-highlight">No experience added yet.</p>
-            </Card>
+            <div className="border border-site bg-surface p-8 text-center">
+              <p className="text-highlight">No experience entries available.</p>
+            </div>
           )}
         </div>
       </div>
